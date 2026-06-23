@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简明指南 · 世界杯观赛与信息导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, sans-serif;
+            background: linear-gradient(145deg, #fce9d2 0%, #f7d9b3 35%, #f0c28c 70%, #e8b07a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            line-height: 1.7;
+            color: #3d2e1f;
+        }
+
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.94);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 24px 48px 24px;
+            box-shadow: 0 20px 40px -12px rgba(120, 70, 30, 0.28), 0 8px 16px -6px rgba(60, 40, 20, 0.12);
+            padding: 2.8rem 2.5rem 3rem;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 560px) {
+            body { padding: 1.2rem 0.8rem; }
+            .card { padding: 2rem 1.5rem 2.2rem; border-radius: 32px 16px 32px 16px; }
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 580;
+            letter-spacing: -0.01em;
+            color: #4e3623;
+            margin-bottom: 0.2rem;
+            border-left: 5px solid #d9914a;
+            padding-left: 1.2rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #7e5f3f;
+            margin-bottom: 2.2rem;
+            padding-left: 1.2rem;
+            border-left: 5px solid #e0b48a;
+            font-weight: 380;
+        }
+
+        .hero-tag {
+            background: #eac29b;
+            color: #3d2a16;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.8rem;
+            box-shadow: inset 0 1px 3px rgba(255, 235, 200, 0.7);
+        }
+
+        .intro p {
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+        }
+
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 2rem 0 1.6rem;
+        }
+
+        .highlight-item {
+            background: #f7eee2;
+            border-radius: 40px 12px 40px 12px;
+            padding: 0.9rem 1.6rem;
+            flex: 1 1 200px;
+            box-shadow: 0 2px 6px rgba(160, 100, 40, 0.08);
+            border: 1px solid rgba(225, 185, 140, 0.3);
+        }
+
+        .highlight-item span {
+            display: block;
+            font-weight: 560;
+            color: #714f2e;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .highlight-item small {
+            color: #5f4630;
+            font-size: 0.9rem;
+        }
+
+        .usage-note {
+            background: #fff6ec;
+            border-radius: 28px 8px 28px 8px;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0 1.6rem;
+            border: 1px solid #ebd4be;
+            box-shadow: inset 0 0 0 1px rgba(255, 245, 230, 0.5);
+        }
+
+        .usage-note p {
+            margin-bottom: 0.6rem;
+        }
+
+        .usage-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-mini {
+            margin: 2.4rem 0 1.8rem;
+            border-top: 2px dashed #dbbc9d;
+            padding-top: 1.8rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-q {
+            font-weight: 560;
+            color: #4e3623;
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .faq-q::before {
+            content: "▹";
+            color: #c78a50;
+        }
+
+        .faq-a {
+            margin-left: 1.4rem;
+            color: #4b3a2a;
+            font-size: 0.96rem;
+        }
+
+        .trust-note {
+            font-size: 0.92rem;
+            background: #f2e4d4;
+            padding: 1.2rem 1.6rem;
+            border-radius: 60px 12px 60px 12px;
+            margin: 1.4rem 0 1.8rem;
+            color: #3f3123;
+            border: 1px solid #e0cbb6;
+        }
+
+        .cta-link {
+            display: inline-block;
+            background: #c2844a;
+            color: #fffaf2;
+            padding: 0.8rem 2rem 0.8rem 2.2rem;
+            border-radius: 48px 12px 48px 12px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(150, 80, 30, 0.15);
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .cta-link:hover {
+            background: #b0723c;
+            box-shadow: 0 6px 14px rgba(130, 70, 25, 0.25);
+            transform: scale(1.02) translateY(-1px);
+        }
+
+        .cta-link:active {
+            transform: scale(0.97);
+        }
+
+        .footer-note {
+            margin-top: 2.4rem;
+            font-size: 0.82rem;
+            color: #7b634b;
+            text-align: center;
+            border-top: 1px solid #ebd6c2;
+            padding-top: 1.6rem;
+        }
+
+        .footer-note a {
+            color: #7a5536;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .emoji-bullet {
+            margin-right: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="hero-tag">🏆 简明指南 · 观赛信息页</div>
+    <h1>世界杯·观赛指引</h1>
+    <div class="subhead">从赛程到资讯，一份清爽的访问助手</div>
+
+    <div class="intro">
+        <p>四年一度的足球盛宴，牵动每个球迷的神经。无论你是想快速确认比赛时间，还是回味经典赛事，这个页面为你梳理了最直接的信息入口。<a href="https://zh-wprldcup-fifa.com" style="color:#9c6d42; font-weight:500; text-decoration:underline; text-underline-offset:2px;">世界杯</a>相关资讯在这里以清晰、克制的形式呈现，方便你按需查看。</p>
+        <p>我们不做夸大宣传，也不堆砌复杂功能，只把最核心的内容用简洁的方式组织好——赛程、队伍、历史、数据，都放在你触手可及的位置。</p>
+    </div>
+
+    <div class="highlights">
+        <div class="highlight-item">
+            <span>📅 赛程速览</span>
+            <small>小组赛至决赛，日期与场地一目了然</small>
+        </div>
+        <div class="highlight-item">
+            <span>🏁 实时动态</span>
+            <small>比分、晋级情况，保持基本同步</small>
+        </div>
+        <div class="highlight-item">
+            <span>📖 背景资料</span>
+            <small>历届冠军、记录、经典瞬间回顾</small>
+        </div>
+    </div>
+
+    <div class="usage-note">
+        <p><strong>💡 使用建议</strong></p>
+        <p>• 把页面添加到浏览器书签，开赛期间可快速返回查看。</p>
+        <p>• 比赛日建议提前10分钟加载页面，避开瞬时拥堵。</p>
+        <p>• 移动端同样适配，横竖屏都能获得舒适阅读体验。</p>
+        <p>• 数据更新存在合理延迟，最终结果请以官方公告为准。</p>
+    </div>
+
+    <div class="faq-mini">
+        <div class="faq-item">
+            <div class="faq-q">页面的信息来源可靠吗？</div>
+            <div class="faq-a">本站汇总的内容来自公开体育数据与官方渠道，但无法保证100%实时同步，建议交叉核对关键赛果。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">是否需要注册或下载？</div>
+            <div class="faq-a">完全不需要。所有内容在浏览器中直接查看，无额外步骤。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">如果遇到访问缓慢怎么办？</div>
+            <div class="faq-a">可以稍后重试，或者尝试切换网络环境。高峰时段可能出现短暂延迟。</div>
+        </div>
+    </div>
+
+    <div class="trust-note">
+        ⚽ 诚恳说明：本页面旨在提供便利的信息导航，不保证内容的绝对完整或零延迟。请结合多方渠道获取最准确的赛事情报。享受足球，理性观赛。
+    </div>
+
+    <a href="https://zh-wprldcup-fifa.com" class="cta-link">世界杯</a>
+
+    <div class="footer-note">
+        <span>🌐 页面仅作指引 · 数据仅供参考 · 请以官方发布为准</span><br>
+        <span style="opacity:0.55;">© 简明世界杯导航 · 非官方页面</span>
+    </div>
+</div>
+</body>
+</html>
