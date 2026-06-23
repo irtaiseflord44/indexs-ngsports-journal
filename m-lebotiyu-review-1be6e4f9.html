@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐博体育 · 专题介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fbe9d7 0%, #f7d9c4 40%, #f3ccb0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 3rem;
+      line-height: 1.65;
+      color: #2d2a24;
+    }
+
+    .page {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(255, 252, 245, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      box-shadow: 0 18px 40px rgba(140, 80, 40, 0.15), 0 4px 12px rgba(0,0,0,0.03);
+      padding: 2.4rem 2rem 3rem;
+      transition: all 0.2s ease;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 0.8rem 0 1.8rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #4b2e1a;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero .tagline {
+      font-size: 1rem;
+      color: #7a5f48;
+      background: rgba(235, 210, 185, 0.55);
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-top: 0.4rem;
+    }
+
+    .hero .decor-line {
+      width: 60px;
+      height: 3px;
+      background: #c7a17a;
+      margin: 1rem auto 0.5rem;
+      border-radius: 4px;
+    }
+
+    .intro-box {
+      background: #fffcf7;
+      border-radius: 28px;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 6px 20px rgba(110, 70, 35, 0.06);
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .intro-box p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-link {
+      color: #9f6b42;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s, background 0.15s;
+      padding: 0 0.1rem;
+    }
+
+    .highlight-link:hover {
+      border-bottom-color: #b07c56;
+      background: #f5e6da;
+      border-radius: 4px;
+    }
+
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0 1.6rem;
+    }
+
+    .card {
+      flex: 1 1 200px;
+      background: #fffaf3;
+      border-radius: 24px;
+      padding: 1.6rem 1.2rem 1.4rem;
+      box-shadow: 0 2px 10px rgba(150, 100, 60, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #f0e1d2;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(140, 85, 40, 0.08);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #5a3f2b;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #4d3c2e;
+    }
+
+    .faq-mini {
+      background: #f9efe5;
+      border-radius: 28px;
+      padding: 1.6rem 1.8rem;
+      margin: 1.4rem 0 1.2rem;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.6rem;
+    }
+
+    .faq-mini details:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      color: #4b2e1a;
+      cursor: pointer;
+      padding: 0.3rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini summary::before {
+      content: "▸";
+      display: inline-block;
+      width: 1.3rem;
+      color: #b68963;
+      transition: transform 0.2s;
+    }
+
+    .faq-mini details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .faq-mini details p {
+      margin-top: 0.3rem;
+      margin-left: 1.3rem;
+      color: #3f3329;
+      font-size: 0.94rem;
+    }
+
+    .footnote {
+      border-top: 1px solid #e0cdbb;
+      padding-top: 2rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5f4c3b;
+    }
+
+    .footnote .sentence {
+      background: #f2e3d6;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 1px 6px rgba(180, 130, 85, 0.08);
+    }
+
+    .pill-link {
+      display: inline-block;
+      background: #ddc5b0;
+      color: #2d2016;
+      text-decoration: none;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 450;
+      transition: background 0.2s, transform 0.1s;
+      border: 1px solid #c9ad94;
+      margin-top: 0.6rem;
+    }
+
+    .pill-link:hover {
+      background: #d1b49b;
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 1rem 0.8rem 2rem;
+      }
+      .page {
+        padding: 1.5rem 1.2rem 2.2rem;
+        border-radius: 28px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .intro-box {
+        padding: 1.6rem 1.2rem;
+      }
+      .card-grid {
+        flex-direction: column;
+      }
+      .faq-mini {
+        padding: 1.2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>乐博体育</h1>
+      <div class="tagline">专注 · 清晰 · 运动视野</div>
+      <div class="decor-line"></div>
+    </section>
+
+    <div class="intro-box">
+      <p>
+        第一次来到这个页面，你可能想快速确认：这里到底提供什么？简单说，<strong>乐博体育</strong>是一个围绕体育信息整合与内容呈现的平台。它不喧哗，也不靠夸张的口号吸引注意，而是尝试用更直接的方式让关心体育的人找到自己需要的东西。
+      </p>
+      <p>
+        网站的结构偏向实用：赛事动态、数据参考、以及一些带有分析性质的短文。没有铺满屏幕的弹窗，也没有刻意制造紧迫感的设计。当你浏览时，会感受到一种老式杂志般的克制——每一块内容都留出了呼吸空间，阅读节奏可以由你自己控制。
+      </p>
+      <p>
+        如果你平时习惯快速扫读，可能会注意到界面里藏着一些贴心的细节：信息层级清晰，标题和正文之间有明显的灰度差异，重要的数字或时间会用底色轻轻标出。这些都不是为了炫技，只是为了让扫视的效率高一点。毕竟，体育迷的时间常常很零碎。
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>内容节奏</h3>
+        <p>赛前预览、赛后小结、数据简表——篇幅适中，不堆砌术语。适合通勤、午休时快速浏览。</p>
+      </div>
+      <div class="card">
+        <h3>视觉基调</h3>
+        <p>低饱和的暖色背景，正文使用高对比度深色字。图片偏纪实风格，减少装饰性元素。</p>
+      </div>
+      <div class="card">
+        <h3>使用场景</h3>
+        <p>无论是关注联赛动态，还是想回顾某场关键比赛，这里都提供了一个没有干扰的阅读环境。</p>
+      </div>
+    </div>
+
+    <div class="faq-mini">
+      <details>
+        <summary>网站主要更新什么内容？</summary>
+        <p>以国内外主流赛事的信息整合为主，包含赛事前瞻、实时数据摘要、以及周期性的回顾专题。内容偏重事实梳理，减少主观评论。</p>
+      </details>
+      <details>
+        <summary>需要注册或登录吗？</summary>
+        <p>浏览绝大多数页面无需注册。部分互动或个性化功能可能建议创建账号，但不是强制流程。</p>
+      </details>
+      <details>
+        <summary>移动端浏览体验如何？</summary>
+        <p>页面适配手机与平板，按钮和链接都留有足够触控区域。横竖屏切换时布局会自动调整。</p>
+      </details>
+    </div>
+
+    <div class="footnote">
+      <div class="sentence">
+        想了解更多，可以直接前往 <a href="https://m-lebotiyu.com" class="highlight-link">乐博体育</a> 看一看。
+      </div>
+      <div style="margin-top:1rem;">
+        <a href="https://m-lebotiyu.com" class="pill-link">乐博体育</a>
+      </div>
+      <p style="margin-top:1.2rem; font-size:0.85rem; color:#7a6454;">
+        内容保持独立，不构成任何形式的投资或决策建议。
+      </p>
+    </div>
+  </div>
+</body>
+</html>
